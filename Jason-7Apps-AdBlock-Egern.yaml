@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-24 v8，闲鱼补 AMDC/HTTPDNS 调度拦截（参考 Hey-sayiwanna 闲鱼模块 2026-12-19 更新），其余沿用 v7。只去广告，不含会员解锁、不注入设置页。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v9 测试版：拼多多改用 Hey-sayiwanna PDDPure v19 核心脚本与新版接口拦截，保留设置入口，去掉 IP 网段/裸 IP 拦截与整站 DIRECT；其余沿用 v8。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -264,6 +264,66 @@ rules:
 - domain:
     match: meta.pinduoduo.com
     policy: REJECT
+- domain:
+    match: titan-mt.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: titan-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-b.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-c.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-d.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-im.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-v2.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-ws.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: titan-im.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: titan-mt.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: longlink.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: longlink.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: quic.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: api-ipv6.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: api-ipv6.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: xg.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: xg.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: abtk.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: apm-a.pinduoduo.com
+    policy: REJECT
 scriptings:
 - http_response:
     name: amap_route
@@ -319,18 +379,18 @@ scriptings:
     script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
     max_size: 2097152
     body_required: true
+- http_request:
+    name: PDDPure-Settings
+    match: ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
+    timeout: 10
 - http_response:
-    name: pdd_home
-    match: ^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+    name: PDDPure-Core
+    match: ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
     max_size: 2097152
     body_required: true
-- http_response:
-    name: pdd_render
-    match: ^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
-    max_size: 2097152
-    body_required: true
+    timeout: 8
 mitm:
   hostnames:
     includes:
@@ -364,6 +424,8 @@ mitm:
     - api.pinduoduo.com
     - api.yangkeduo.com
     - home.mi.com
+    - mobile.yangkeduo.com
+    - m.pinduoduo.net
 map_locals:
 - match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime
   status_code: 200
@@ -576,62 +638,37 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/(?:aquarius\/hungary\/global\/app_popup|flow\/hungary\/window\/global)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/search_hotquery
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/brand-olay\/goods_detail\/bybt_guide
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/engels\/reviews\/require\/append
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/caterham\/v\d\/query\/(?:my_order_group|likes|personal|new_chat_group)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.yangkeduo\.com\/api\/ant\/entry\/navigate
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/api\.pinduoduo\.com\/api\/(?:barrow\/query|pdd_live_moore_main_lego)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
 - match: ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'
+- match: ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'
+- match: ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"result":{"list":[]},"list":[]}'
+- match: ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$)
   status_code: 200
   headers:
     Content-Type: application/json
