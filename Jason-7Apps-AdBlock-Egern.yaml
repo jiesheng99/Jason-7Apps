@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v12 正式版：拼多多完整采用 Hey-sayiwanna PDDPure v19（核心脚本/设置入口/接口拦截/Titan 与 HTTPDNS 拦截/拼多多域名直连），适配 Egern；其余沿用 v8。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v13 正式版：拼多多完整 Hey PDDPure v19；微博/高德/闲鱼/京东吸取 Hey 新版核心净化与 HTTPDNS/QUIC/直连精华并适配 Jason（不装多余设置页）；米家/淘宝沿用 v8。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -404,59 +404,314 @@ rules:
 - domain_suffix:
     match: pddugc.com
     policy: DIRECT
+- domain:
+    match: lnds.ossproxy.alibaba-inc.com
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: goofish.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- domain:
+    match: adashx.m.taobao.com
+    policy: REJECT
+- domain:
+    match: adashxgc.ut.taobao.com
+    policy: REJECT
+- domain:
+    match: h-adashx.ut.taobao.com
+    policy: REJECT
+- domain:
+    match: fourier.taobao.com
+    policy: REJECT
+- domain:
+    match: s-gm.mmstat.com
+    policy: REJECT
+- domain:
+    match: gm.mmstat.com
+    policy: REJECT
+- ip_cidr:
+    match: 47.246.103.9/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 47.246.103.10/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 59.82.113.10/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 59.82.113.219/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 59.82.14.161/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 59.82.34.147/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 103.224.222.208/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 106.39.206.21/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 106.39.206.25/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 106.39.206.70/32
+    policy: REJECT
+    no_resolve: true
+- domain_suffix:
+    match: goofish.com
+    policy: DIRECT
+- and:
+    match:
+    - domain_suffix:
+        match: jd.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: jddj.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: 360buyimg.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: 360buy.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: 3.cn
+    - protocol:
+        match: quic
+    policy: REJECT
+- and:
+    match:
+    - domain_suffix:
+        match: jdcloud.com
+    - protocol:
+        match: quic
+    policy: REJECT
+- domain:
+    match: httpdns.jdcloud.com
+    policy: REJECT
+- domain_suffix:
+    match: jddebug.com
+    policy: REJECT
+- domain_suffix:
+    match: ad.3.cn
+    policy: REJECT
+- domain_suffix:
+    match: bdsp.x.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: jd.c-ptsp.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: jd.com
+    policy: DIRECT
+- domain_suffix:
+    match: jddj.com
+    policy: DIRECT
+- domain_suffix:
+    match: 360buyimg.com
+    policy: DIRECT
+- domain_suffix:
+    match: 360buy.com
+    policy: DIRECT
+- domain_suffix:
+    match: 3.cn
+    policy: DIRECT
+- domain_suffix:
+    match: jdpay.com
+    policy: DIRECT
+- domain_suffix:
+    match: 300hu.com
+    policy: DIRECT
+- domain_suffix:
+    match: healthjd.com
+    policy: DIRECT
+- domain_suffix:
+    match: jkcsjd.com
+    policy: DIRECT
+- domain_suffix:
+    match: jingxi.com
+    policy: DIRECT
+- domain:
+    match: dns.weibo.cn
+    policy: REJECT
+- domain:
+    match: spotlight.sinaimg.cn
+    policy: REJECT
+- domain:
+    match: huodong.weibo.cn
+    policy: REJECT
+- domain:
+    match: adstrategy.biz.weibo.com
+    policy: REJECT
+- domain:
+    match: kadmimage.biz.weibo.com
+    policy: REJECT
+- domain:
+    match: brandvideo.biz.weibo.com
+    policy: REJECT
+- domain:
+    match: fastimage.uve.weibo.com
+    policy: REJECT
+- domain:
+    match: preload-click.uve.weibo.com
+    policy: REJECT
+- domain:
+    match: preload-impression.uve.weibo.com
+    policy: REJECT
+- domain:
+    match: zymo.mps.weibo.com
+    policy: REJECT
+- domain:
+    match: alitui.weibo.com.cn
+    policy: REJECT
+- domain:
+    match: wax.weibo.com.cn
+    policy: REJECT
+- domain:
+    match: adpinpai.video.weibocdn.com
+    policy: REJECT
+- domain:
+    match: game.weibo.com
+    policy: REJECT
+- domain:
+    match: game.weibo.cn
+    policy: REJECT
+- domain:
+    match: sbeacon.sina.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: api.touch-moblie.com
+    policy: REJECT
+- url_regex:
+    match: ^http://(?:[0-9]+\.){3}[0-9]+(?:/v?\d+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=
+    policy: REJECT
+- domain_suffix:
+    match: uve.weibo.com
+    policy: DIRECT
+- domain_suffix:
+    match: weibo.com
+    policy: DIRECT
+- domain_suffix:
+    match: weibocdn.com
+    policy: DIRECT
+- domain_suffix:
+    match: weibo.cn
+    policy: DIRECT
+- domain_suffix:
+    match: sinaimg.cn
+    policy: DIRECT
+- domain_suffix:
+    match: sina.cn
+    policy: DIRECT
+- domain_suffix:
+    match: sinajs.cn
+    policy: DIRECT
+- domain_suffix:
+    match: xdrun.com
+    policy: DIRECT
+- domain_suffix:
+    match: connect.qq.com
+    policy: DIRECT
 scriptings:
 - http_response:
-    name: amap_route
-    match: ^https?:\/\/m\d\.amap\.com\/ws\/(?:aos\/perception\/publicTravel\/beforeNavi|bus\/plan\/integrate|perception\/drive\/(?:routeInfo|routePlan))\?
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    name: AmapPure-Home
+    match: ^https?://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
     max_size: 2097152
     body_required: true
+    timeout: 10
+    update_interval: 86400
 - http_response:
-    name: amap_search
-    match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/(?:search\/(?:common\/coupon\/info|poi\/detail|nearbyrec_smart)|search_business\/process\/marketingOperationStructured|search_poi\/(?:homepage|mps|search\/sp|sug|tips_operation_location))
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
-    max_size: 2097152
+    name: AmapPure-Core
+    match: ^https?://m5(?:-zb)?\.amap\.com/ws/(?:promotion-web/resource(?:/home)?|boss/car/order/content_info|shield/dsp/profile/index/nodefaasv3|faas/amap-navigation/main-page-(?:aiqs|assets))(?:\?|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
+    max_size: 1048576
     body_required: true
+    timeout: 10
+    update_interval: 86400
 - http_response:
-    name: amap_home
-    match: ^https?:\/\/m\d\.amap\.com\/ws\/(?:faas\/amap-navigation\/(?:card-service-plan-home|main-page)|shield\/frogserver\/aocs\/updatable\/1|shield\/dsp\/profile\/index\/nodefaasv\d)\?
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    name: XianyuPure-Core
+    match: ^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)/
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js
     max_size: 2097152
     body_required: true
+    timeout: 10
+    update_interval: 86400
 - http_response:
-    name: amap_taxi
-    match: ^https?:\/\/m\d-zb\.amap\.com\/ws\/(?:boss\/(?:car\/order\/content_info|order_web\/friendly_information)|promotion-web\/resource(?:\/home)?|sharedtrip\/taxi\/order_detail_car_tips)\?
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    name: JDPure-Core
+    match: ^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
     max_size: 2097152
     body_required: true
+    timeout: 8
+    update_interval: 86400
 - http_response:
-    name: jd_ads
-    match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome|readCustomSurfaceList)
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/jd.js
+    name: JDPure-H5
+    match: ^https?://(?:pro|h5static)\.m\.jd\.com/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
     max_size: 2097152
     body_required: true
+    timeout: 8
+    update_interval: 86400
+- http_response:
+    name: WeiboPure-Main
+    match: ^https?://m?api\.weibo\.c(?:n|om)/2/(?:push/active|account/login|users/show|device/get|remind/unread_count|client/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!/client/light_skin|checkin/[\w/]*|groups/(?:allgroups(?:/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search/(?:finder|container_discover|container_timeline)|!/huati/discovery_home_bottom_channels|container/(?:asyn|get_item)|statuses/(?:container_detail(?:\?|$)|extend|show|longtext_show_batch|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments/(?:build_comments|mix_comments)|profile/(?:me|userinfo|container_timeline|statuses/tab|dealatt)|like/set_like|friendships/(?:create|destroy)|direct_messages/user_list|messageflow/notice|video/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
+    max_size: 1572864
+    body_required: true
+    timeout: 5
+    update_interval: 86400
+- http_response:
+    name: WeiboPure-Splash
+    match: ^https?://(?:bootpreload\.uve\.weibo\.com/v\d+/ad/preload|sdkapp\.uve\.weibo\.com/interface/sdk/sdkad\.php|wbapp\.uve\.weibo\.com/(?:preload/get_ad|wbapplua/wbpullad\.lua))(?:\?|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
+    max_size: 524288
+    body_required: true
+    timeout: 5
+    update_interval: 86400
+- http_response:
+    name: WeiboPure-TaskCenter
+    match: ^https?://m\.weibo\.cn/c/(?:checkin/ug/v2/signin/signin|mecard/cardv3)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
+    max_size: 524288
+    body_required: true
+    timeout: 5
+    update_interval: 86400
 - http_response:
     name: taobao_splash
     match: ^https?:\/\/(?:guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)|poplayer\.template\.alibaba\.com\/\w+\.json)
     script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/taobao.js
-    max_size: 2097152
-    body_required: true
-- http_response:
-    name: goofish_home
-    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
-    max_size: 2097152
-    body_required: true
-- http_response:
-    name: goofish_local
-    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
-    max_size: 2097152
-    body_required: true
-- http_response:
-    name: goofish_whale
-    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.home\.whale\.modulet\/
-    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
     max_size: 2097152
     body_required: true
 - http_request:
@@ -507,6 +762,17 @@ mitm:
     - home.mi.com
     - mobile.yangkeduo.com
     - m.pinduoduo.net
+    - ai.amap.com
+    - m5.amap.com
+    - m5-zb.amap.com
+    - amap-aos-info-nogw.amap.com
+    - beta-api.m.jd.com
+    - api-ai.jd.com
+    - color.jddj.com
+    - pro.m.jd.com
+    - h5static.m.jd.com
+    - m.weibo.cn
+    - '*.uve.weibo.com'
 map_locals:
 - match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime
   status_code: 200
@@ -754,3 +1020,33 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
+- match: ^https?://m5\.amap\.com/ws/valueadded/alimama/splash_screen
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"result":"false","code":"7","message":"Not found.","version":"1.0","data":{}}'
+- match: ^https?://amap-aos-info-nogw\.amap\.com/ws/aos/alimama/splash_screen_rt
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?://m5\.amap\.com/ws/(?:info_bff/rankingCard|shield/search_business/process/marketingOperationStructured|shield/search_poi/tips_adv|aos/activity/bus/sign/task)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?://m5-zb\.amap\.com/ws/boss/transportation/diversion/resource/(?:driving|bus_only_refresh)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?://ai\.amap\.com/v1/ai_rec/nav_start
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"api":"","data":{},"ret":["SUCCESS::调用成功"],"v":"1.0"}'
