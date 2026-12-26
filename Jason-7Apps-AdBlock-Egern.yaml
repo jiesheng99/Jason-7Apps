@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v10 正式版：拼多多为 Jason 自维护段，只拦开屏/推广/埋点接口，不注入设置页、不封 IP 网段、不拦 meta/CDN、不改写搜索结果；其余沿用 v8。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v11 正式版：拼多多为 Jason 自维护段，只拦开屏/推广接口，不拦 Titan/埋点域名、不拦搜索热词、不注入设置页、不封 IP 网段、不改写搜索结果；其余沿用 v8。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -251,33 +251,6 @@ rules:
         match: api.pinduoduo.com
     - protocol:
         match: quic
-    policy: REJECT
-- domain:
-    match: titan.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: xg.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: apm.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th-b.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: ta.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th-a.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: ta-a.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: apm-a.pinduoduo.com
     policy: REJECT
 scriptings:
 - http_response:
@@ -584,7 +557,7 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https://api\.(?:pinduoduo|yangkeduo)\.com/(?:api/cappuccino/splash|api/aristotle/unrated_order_for_unreceived_tab|api/aristotle/query_order_list_tabs_element|api/caterham/v3/query/order_express_group|search_hotquery|api/zaire_biz/chat/resource/get_list_data|api/caterham/v3/query/new_chat_group|api/alexa/goods/back_up|api/caterham/v3/query/personal|api/brand-olay/goods_detail/bybt_guide|api/engels/reviews/require/append|api/caterham/v3/query/my_order_group|api/caterham/v3/query/likes|api/phantom/gbdbpdv/extra|api/manufacturer/cross/shortcut/list|api/dunkirk/liveactivity/push/create/url/report|api/growth/nagato/app/index/gather|api/engels/wait/receive/review|api/buffon/nasus/recommend|api/caterham/v2/query/goods_detail_with_tags)(?:\?|$)
+- match: ^https://api\.(?:pinduoduo|yangkeduo)\.com/(?:api/cappuccino/splash|api/aristotle/unrated_order_for_unreceived_tab|api/aristotle/query_order_list_tabs_element|api/caterham/v3/query/order_express_group|api/zaire_biz/chat/resource/get_list_data|api/caterham/v3/query/new_chat_group|api/alexa/goods/back_up|api/caterham/v3/query/personal|api/brand-olay/goods_detail/bybt_guide|api/engels/reviews/require/append|api/caterham/v3/query/my_order_group|api/caterham/v3/query/likes|api/phantom/gbdbpdv/extra|api/manufacturer/cross/shortcut/list|api/dunkirk/liveactivity/push/create/url/report|api/growth/nagato/app/index/gather|api/engels/wait/receive/review|api/buffon/nasus/recommend|api/caterham/v2/query/goods_detail_with_tags)(?:\?|$)
   status_code: 200
   headers:
     Content-Type: application/json
