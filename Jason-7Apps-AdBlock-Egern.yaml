@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v15 正式版：拼多多 Hey PDDPure v19 核心净化，移除易致加载等待的 Titan/埋点域名与裸 IP 私有协议拦截，保留 QUIC/HTTPDNS/直连；微博/高德/闲鱼/京东吸取 Hey 精华适配 Jason；米家/淘宝沿用 v8。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v16 正式版：全模块速度优化，移除易致重试等待的裸 IP 与纯埋点/日志拦截，保留 Hey 核心净化、开屏/广告接口、QUIC、HTTPDNS 与直连；米家/淘宝沿用稳定规则。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -36,34 +36,16 @@ rules:
     match: adiu.amap.com
     policy: REJECT
 - domain_keyword:
-    match: logs.amap.com
-    policy: REJECT
-- domain_keyword:
     match: ads.amap.com
     policy: REJECT
 - domain:
     match: dns.jd.com
     policy: REJECT
 - domain:
-    match: perf.m.jd.com
-    policy: REJECT
-- domain:
-    match: mars.jd.com
-    policy: REJECT
-- domain:
-    match: ex.m.jd.com
-    policy: REJECT
-- domain:
-    match: mllog.jd.com
-    policy: REJECT
-- domain:
     match: waapdg.jd.com
     policy: REJECT
 - domain:
     match: dsp-x.jd.com
-    policy: REJECT
-- domain:
-    match: xlog.jd.com
     policy: REJECT
 - domain:
     match: janapi.jd.com
@@ -73,9 +55,6 @@ rules:
     policy: REJECT
 - domain:
     match: dgstatic.jd.com
-    policy: REJECT
-- domain:
-    match: sdkfp.jd.com
     policy: REJECT
 - domain:
     match: second-floor-pro.pf.jd.com
@@ -104,22 +83,6 @@ rules:
 - domain_keyword:
     match: keplerapi.jd.com
     policy: REJECT
-- ip_cidr:
-    match: 101.124.19.122/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 43.160.156.164/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 61.170.65.165/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr6:
-    match: 2402:db40:5100:1011::5/128
-    policy: REJECT
-    no_resolve: true
 - domain_suffix:
     match: apoll.m.taobao.com
     policy: REJECT
@@ -160,9 +123,6 @@ rules:
     match: unitacs.m.taobao.com
     policy: REJECT
 - domain_suffix:
-    match: adashx4yt.m.taobao.com
-    policy: REJECT
-- domain_suffix:
     match: tns.simba.taobao.com
     policy: REJECT
 - domain_suffix:
@@ -176,15 +136,6 @@ rules:
     policy: REJECT
 - domain_suffix:
     match: stat.simba.taobao.com
-    policy: REJECT
-- domain_suffix:
-    match: m-adash.m.taobao.com
-    policy: REJECT
-- domain_suffix:
-    match: adashbc.m.taobao.com
-    policy: REJECT
-- domain_suffix:
-    match: ut.taobao.com
     policy: REJECT
 - domain_suffix:
     match: tunion-api.m.taobao.com
@@ -203,9 +154,6 @@ rules:
     policy: REJECT
 - domain:
     match: bootpreload.uve.weibo.com
-    policy: REJECT
-- domain:
-    match: datacollection.uve.weibo.com
     policy: REJECT
 - domain_suffix:
     match: sdkapp.uve.weibo.com
@@ -232,61 +180,7 @@ rules:
     match: promote.biz.weibo.cn
     policy: REJECT
 - domain:
-    match: ta-a.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: ta.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th-a.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th-b.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: th.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: ta.yangkeduo.com
-    policy: REJECT
-- domain:
-    match: th.yangkeduo.com
-    policy: REJECT
-- domain:
-    match: titan-mt.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-a.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-b.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-c.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-d.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-im.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-v2.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-ws.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: titan-im.yangkeduo.com
-    policy: REJECT
-- domain:
-    match: titan-mt.yangkeduo.com
-    policy: REJECT
-- domain:
     match: quic.pinduoduo.com
-    policy: REJECT
-- domain:
-    match: apm-a.pinduoduo.com
     policy: REJECT
 - and:
     match:
@@ -309,30 +203,6 @@ rules:
     - protocol:
         match: quic
     policy: REJECT
-- ip_cidr:
-    match: 114.110.96.0/23
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 101.35.204.35/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 101.35.212.35/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 81.69.130.131/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 81.69.130.121/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 121.5.84.85/32
-    policy: REJECT
-    no_resolve: true
 - and:
     match:
     - url_regex:
@@ -378,64 +248,6 @@ rules:
     - protocol:
         match: quic
     policy: REJECT
-- domain:
-    match: adashx.m.taobao.com
-    policy: REJECT
-- domain:
-    match: adashxgc.ut.taobao.com
-    policy: REJECT
-- domain:
-    match: h-adashx.ut.taobao.com
-    policy: REJECT
-- domain:
-    match: fourier.taobao.com
-    policy: REJECT
-- domain:
-    match: s-gm.mmstat.com
-    policy: REJECT
-- domain:
-    match: gm.mmstat.com
-    policy: REJECT
-- ip_cidr:
-    match: 47.246.103.9/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 47.246.103.10/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 59.82.113.10/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 59.82.113.219/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 59.82.14.161/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 59.82.34.147/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 103.224.222.208/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 106.39.206.21/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 106.39.206.25/32
-    policy: REJECT
-    no_resolve: true
-- ip_cidr:
-    match: 106.39.206.70/32
-    policy: REJECT
-    no_resolve: true
 - domain_suffix:
     match: goofish.com
     policy: DIRECT
@@ -548,12 +360,6 @@ rules:
     match: fastimage.uve.weibo.com
     policy: REJECT
 - domain:
-    match: preload-click.uve.weibo.com
-    policy: REJECT
-- domain:
-    match: preload-impression.uve.weibo.com
-    policy: REJECT
-- domain:
     match: zymo.mps.weibo.com
     policy: REJECT
 - domain:
@@ -570,9 +376,6 @@ rules:
     policy: REJECT
 - domain:
     match: game.weibo.cn
-    policy: REJECT
-- domain:
-    match: sbeacon.sina.com.cn
     policy: REJECT
 - domain_suffix:
     match: api.touch-moblie.com
