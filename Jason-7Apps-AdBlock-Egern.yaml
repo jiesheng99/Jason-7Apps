@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v16 正式版：全模块速度优化，移除易致重试等待的裸 IP 与纯埋点/日志拦截，保留 Hey 核心净化、开屏/广告接口、QUIC、HTTPDNS 与直连；米家/淘宝沿用稳定规则。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v17 正式版：修复微博详情正则与开屏脚本被域名拒绝挡住的问题，去掉与 Hey 脚本冲突的旧 Map Local，补上京东请求头剥离，并清理重复 QUIC、.cn 直连和未使用的 MITM；米家/淘宝沿用稳定规则。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -19,9 +19,6 @@ rules:
     policy: REJECT
 - domain_suffix:
     match: iyes.youku.com
-    policy: REJECT
-- domain:
-    match: amap-aos-info-nogw.amap.com
     policy: REJECT
 - domain:
     match: free-aos-cdn-image.amap.com
@@ -146,17 +143,8 @@ rules:
 - url_regex:
     match: ^https?://api\.weibo\.cn/2/(client/addlog_batch|ad/preload)
     policy: REJECT-DROP
-- url_regex:
-    match: ^https?://api-cloudim\.api\.weibo\.com/v1/log/
-    policy: REJECT-DROP
 - domain_suffix:
     match: biz.weibo.com
-    policy: REJECT
-- domain:
-    match: bootpreload.uve.weibo.com
-    policy: REJECT
-- domain_suffix:
-    match: sdkapp.uve.weibo.com
     policy: REJECT
 - domain_suffix:
     match: adimg.uve.weibo.com
@@ -181,27 +169,6 @@ rules:
     policy: REJECT
 - domain:
     match: quic.pinduoduo.com
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: pinduoduo.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: yangkeduo.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: pinduoduo.net
-    - protocol:
-        match: quic
     policy: REJECT
 - and:
     match:
@@ -241,58 +208,9 @@ rules:
 - domain:
     match: lnds.ossproxy.alibaba-inc.com
     policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: goofish.com
-    - protocol:
-        match: quic
-    policy: REJECT
 - domain_suffix:
     match: goofish.com
     policy: DIRECT
-- and:
-    match:
-    - domain_suffix:
-        match: jd.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: jddj.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: 360buyimg.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: 360buy.com
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: 3.cn
-    - protocol:
-        match: quic
-    policy: REJECT
-- and:
-    match:
-    - domain_suffix:
-        match: jdcloud.com
-    - protocol:
-        match: quic
-    policy: REJECT
 - domain:
     match: httpdns.jdcloud.com
     policy: REJECT
@@ -321,9 +239,6 @@ rules:
     match: 360buy.com
     policy: DIRECT
 - domain_suffix:
-    match: 3.cn
-    policy: DIRECT
-- domain_suffix:
     match: jdpay.com
     policy: DIRECT
 - domain_suffix:
@@ -346,15 +261,6 @@ rules:
     policy: REJECT
 - domain:
     match: huodong.weibo.cn
-    policy: REJECT
-- domain:
-    match: adstrategy.biz.weibo.com
-    policy: REJECT
-- domain:
-    match: kadmimage.biz.weibo.com
-    policy: REJECT
-- domain:
-    match: brandvideo.biz.weibo.com
     policy: REJECT
 - domain:
     match: fastimage.uve.weibo.com
@@ -391,18 +297,6 @@ rules:
     policy: DIRECT
 - domain_suffix:
     match: weibocdn.com
-    policy: DIRECT
-- domain_suffix:
-    match: weibo.cn
-    policy: DIRECT
-- domain_suffix:
-    match: sinaimg.cn
-    policy: DIRECT
-- domain_suffix:
-    match: sina.cn
-    policy: DIRECT
-- domain_suffix:
-    match: sinajs.cn
     policy: DIRECT
 - domain_suffix:
     match: xdrun.com
@@ -453,7 +347,7 @@ scriptings:
     update_interval: 86400
 - http_response:
     name: WeiboPure-Main
-    match: ^https?://m?api\.weibo\.c(?:n|om)/2/(?:push/active|account/login|users/show|device/get|remind/unread_count|client/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!/client/light_skin|checkin/[\w/]*|groups/(?:allgroups(?:/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search/(?:finder|container_discover|container_timeline)|!/huati/discovery_home_bottom_channels|container/(?:asyn|get_item)|statuses/(?:container_detail(?:\?|$)|extend|show|longtext_show_batch|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments/(?:build_comments|mix_comments)|profile/(?:me|userinfo|container_timeline|statuses/tab|dealatt)|like/set_like|friendships/(?:create|destroy)|direct_messages/user_list|messageflow/notice|video/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$)
+    match: ^https?://m?api\.weibo\.c(?:n|om)/2/(?:push/active|account/login|users/show|device/get|remind/unread_count|client/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!/client/light_skin|checkin/[\w/]*|groups/(?:allgroups(?:/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search/(?:finder|container_discover|container_timeline)|!/huati/discovery_home_bottom_channels|container/(?:asyn|get_item)|statuses/(?:container_detail(?=\?|$)|extend|show|longtext_show_batch|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments/(?:build_comments|mix_comments)|profile/(?:me|userinfo|container_timeline|statuses/tab|dealatt)|like/set_like|friendships/(?:create|destroy)|direct_messages/user_list|messageflow/notice|video/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$)
     script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
     max_size: 1572864
     body_required: true
@@ -495,6 +389,31 @@ scriptings:
     body_required: true
     timeout: 8
     update_interval: 86400
+header_rewrites:
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: j-e-c
+    type: request
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: J-E-C
+    type: request
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: j-e-h
+    type: request
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: J-E-H
+    type: request
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: available-dictionary
+    type: request
+- delete:
+    match: ^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/
+    name: Available-Dictionary
+    type: request
 mitm:
   hostnames:
     includes:
@@ -502,7 +421,6 @@ mitm:
     - oss.amap.com
     - sns.amap.com
     - api.m.jd.com
-    - '*.jddebug.com'
     - bdsp-x.jd.com
     - storage.360buyimg.com
     - img*.360buyimg.com
@@ -513,9 +431,7 @@ mitm:
     - api.weibo.cn
     - api.weibo.com
     - mapi.weibo.com
-    - weibointl.api.weibo.cn
-    - wbapp.uve.weibo.com
-    - bootrealtime.uve.weibo.com
+    - mapi.weibo.cn
     - h5.m.goofish.com
     - dinamicx.alibabausercontent.com
     - acs.m.goofish.com
@@ -530,8 +446,6 @@ mitm:
     - mobile.yangkeduo.com
     - m.pinduoduo.net
     - ai.amap.com
-    - m5.amap.com
-    - m5-zb.amap.com
     - amap-aos-info-nogw.amap.com
     - beta-api.m.jd.com
     - api-ai.jd.com
@@ -541,28 +455,23 @@ mitm:
     - m.weibo.cn
     - '*.uve.weibo.com'
 map_locals:
-- match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime
+- match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime
   status_code: 200
   headers:
     Content-Type: application/json
-  body: '{}'
+  body: '{"code":4016}'
 - match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/push\/daily
   status_code: 200
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/ws\/(?:aos|valueadded)\/alimama\/splash_screen[a-z0-9_]*(?:\?|$)
+- match: ^https?:\/\/(?!m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen)(?!amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt)(?:m[a-z0-9-]*|oss|sns|ai|amap-aos-info-nogw)\.amap\.com\/ws\/(?:aos|valueadded)\/alimama\/splash_screen[a-z0-9_]*(?:\?|$)
   status_code: 200
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/ws\/asa\/ads_attribution(?:\?|$)
+- match: ^https?:\/\/(?:m[a-z0-9-]*|oss|sns|ai|amap-aos-info-nogw)\.amap\.com\/ws\/asa\/ads_attribution(?:\?|$)
   status_code: 404
-- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/v\d\/ai_rec\/
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
 - match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\?
   status_code: 200
   headers:
@@ -588,7 +497,7 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-assets|main-page-location|ridewalk-end-fc)
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-location|ridewalk-end-fc)
   status_code: 200
   headers:
     Content-Type: application/json
@@ -613,15 +522,18 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/\w{32}\.jddebug\.com\/diagnose\?
-  status_code: 404
 - match: ^https?:\/\/storage\.360buyimg\.com\/(?:app\.m\.jd\.com\/lottie|dynamicConfig\/binary|occupy-home\/|xview|appcartsoa\/client\/cart_egg_entry)
   status_code: 404
 - match: ^https?:\/\/img\d+\.360buyimg\.com\/jddjadvertise\/
   status_code: 404
 - match: ^https?:\/\/storage\.jd\.com\/(?:ti-pythontask\/JD\/jdt_|mpaas2-public\/product\/\d+\/)
   status_code: 404
-- match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:searchBoxWord|xview2Config|stationPullService|getWidget|widget|hybrid|jdDiscoveryRedPoint|queryMaterialAdverts|apollo_style|jdaPreDownload|uniformRecommend7)
+- match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=searchBoxWord
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"code":"0","data":[],"list":[]}'
+- match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:xview2Config|stationPullService|getWidget|widget|hybrid|jdDiscoveryRedPoint|queryMaterialAdverts|apollo_style|jdaPreDownload)
   status_code: 200
 - match: ^https?:\/\/bdsp-x\.jd\.com\/adx\/
   status_code: 200
@@ -670,15 +582,11 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/wbapp\.uve\.weibo\.com\/wbapplua\/wbpullad\.lua
-  status_code: 404
 - match: ^https?:\/\/api\.weibo\.cn\/2\/logservice\/service\?
   status_code: 404
 - match: ^https?:\/\/h5\.m\.goofish\.com\/app\/idleFish-F2e\/idlefish-pop
   status_code: 404
 - match: ^https?:\/\/dinamicx\.alibabausercontent\.com\/pub\/fish_home_top_kingkong_new\/
-  status_code: 404
-- match: ^https?:\/\/g\.alicdn\.com\/IdleFish-F2e\/idlefish-workers\/[0-9.]+\/smartLoader
   status_code: 404
 - match: ^https?:\/\/h5\.m\.goofish\.com\/wow\/moyu\/moyu-project\/idle-xy-seller-home\/pages\/dress-pop
   status_code: 200
@@ -695,11 +603,6 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
 - match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.topic\.banner\/
   status_code: 200
   headers:
@@ -710,27 +613,12 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads(?:\/|\?|$)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
 - match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.ad\.expose(?:\/|\?|$)
   status_code: 200
   headers:
     Content-Type: application/json
   body: '{}'
-- match: ^https?:\/\/(?:acs|g-acs|gw)\.m\.(?:goofish|taobao)\.com(?::[0-9]+)?\/(?:gw|h5)\/mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads(?:\/|\?|$)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/(?:acs|g-acs|gw)\.m\.(?:goofish|taobao)\.com(?::[0-9]+)?\/(?:gw|h5)\/mtop\.idle\.idleadv\.(?:app\.launch\.report|scene\.restore)(?:\/|\?|$)
+- match: ^https?:\/\/(?:acs|g-acs|gw)\.m\.(?:goofish|taobao)\.com(?::[0-9]+)?\/(?:gw|h5)\/mtop\.idle\.idleadv\.app\.launch\.report(?:\/|\?|$)
   status_code: 200
   headers:
     Content-Type: application/json
@@ -738,16 +626,6 @@ map_locals:
 - match: ^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/
   status_code: 404
 - match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.(?:discover|shade)\/
   status_code: 200
   headers:
     Content-Type: application/json
