@@ -1,0 +1,638 @@
+name: 去广告合集·7Apps (Egern版)
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-24 v8，闲鱼补 AMDC/HTTPDNS 调度拦截（参考 Hey-sayiwanna 闲鱼模块 2026-12-19 更新），其余沿用 v7。只去广告，不含会员解锁、不注入设置页。
+author: Jason 定制整合，规则来源见文件内注释
+rules:
+- domain:
+    match: amdc.m.goofish.com
+    policy: REJECT
+- domain:
+    match: amdc.m.taobao.com
+    policy: REJECT
+- domain:
+    match: amdc.alibabachengdun.com
+    policy: REJECT
+- domain:
+    match: httpdns.alicdn.com
+    policy: REJECT
+- url_regex:
+    match: ^https?://(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?/amdc/mobileDispatch
+    policy: REJECT
+- domain_suffix:
+    match: iyes.youku.com
+    policy: REJECT
+- domain:
+    match: amap-aos-info-nogw.amap.com
+    policy: REJECT
+- domain:
+    match: free-aos-cdn-image.amap.com
+    policy: REJECT
+- domain:
+    match: apiinit.amap.com
+    policy: REJECT
+- domain:
+    match: optimus-ads.amap.com
+    policy: REJECT
+- domain_suffix:
+    match: adiu.amap.com
+    policy: REJECT
+- domain_keyword:
+    match: logs.amap.com
+    policy: REJECT
+- domain_keyword:
+    match: ads.amap.com
+    policy: REJECT
+- domain:
+    match: dns.jd.com
+    policy: REJECT
+- domain:
+    match: perf.m.jd.com
+    policy: REJECT
+- domain:
+    match: mars.jd.com
+    policy: REJECT
+- domain:
+    match: ex.m.jd.com
+    policy: REJECT
+- domain:
+    match: mllog.jd.com
+    policy: REJECT
+- domain:
+    match: waapdg.jd.com
+    policy: REJECT
+- domain:
+    match: dsp-x.jd.com
+    policy: REJECT
+- domain:
+    match: xlog.jd.com
+    policy: REJECT
+- domain:
+    match: janapi.jd.com
+    policy: REJECT
+- domain:
+    match: jdqd.jd.com
+    policy: REJECT
+- domain:
+    match: dgstatic.jd.com
+    policy: REJECT
+- domain:
+    match: sdkfp.jd.com
+    policy: REJECT
+- domain:
+    match: second-floor-pro.pf.jd.com
+    policy: REJECT
+- domain:
+    match: discover.300hu.com
+    policy: REJECT
+- domain_suffix:
+    match: jzt.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: img-x.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: du.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: c-nfa.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: cm.jd.com
+    policy: REJECT
+- domain_keyword:
+    match: kepler.jd.com
+    policy: REJECT
+- domain_keyword:
+    match: keplerapi.jd.com
+    policy: REJECT
+- ip_cidr:
+    match: 101.124.19.122/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 43.160.156.164/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 61.170.65.165/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr6:
+    match: 2402:db40:5100:1011::5/128
+    policy: REJECT
+    no_resolve: true
+- domain_suffix:
+    match: apoll.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: re.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: re.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: agoodm.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: dsp.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: fav.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: m.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: mclick.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: redirect.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: simba.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: srd.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: textlink.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: unitacs.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: adashx4yt.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: tns.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: click.mz.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: click.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: click.tz.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: stat.simba.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: m-adash.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: adashbc.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: ut.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: tunion-api.m.taobao.com
+    policy: REJECT
+- domain_suffix:
+    match: acs4baichuan.m.taobao.com
+    policy: REJECT
+- url_regex:
+    match: ^https?://api\.weibo\.cn/2/(client/addlog_batch|ad/preload)
+    policy: REJECT-DROP
+- url_regex:
+    match: ^https?://api-cloudim\.api\.weibo\.com/v1/log/
+    policy: REJECT-DROP
+- domain_suffix:
+    match: biz.weibo.com
+    policy: REJECT
+- domain:
+    match: bootpreload.uve.weibo.com
+    policy: REJECT
+- domain:
+    match: datacollection.uve.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: sdkapp.uve.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: adimg.uve.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: click.uve.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: ad.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: tui.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: wax.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: alitui.weibo.com
+    policy: REJECT
+- domain_suffix:
+    match: promote.biz.weibo.cn
+    policy: REJECT
+- domain:
+    match: titan.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: apm.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: ta-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: ta.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th-b.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: ta.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: th.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: meta.yangkeduo.com
+    policy: REJECT
+- domain:
+    match: meta.pinduoduo.com
+    policy: REJECT
+scriptings:
+- http_response:
+    name: amap_route
+    match: ^https?:\/\/m\d\.amap\.com\/ws\/(?:aos\/perception\/publicTravel\/beforeNavi|bus\/plan\/integrate|perception\/drive\/(?:routeInfo|routePlan))\?
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: amap_search
+    match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/(?:search\/(?:common\/coupon\/info|poi\/detail|nearbyrec_smart)|search_business\/process\/marketingOperationStructured|search_poi\/(?:homepage|mps|search\/sp|sug|tips_operation_location))
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: amap_home
+    match: ^https?:\/\/m\d\.amap\.com\/ws\/(?:faas\/amap-navigation\/(?:card-service-plan-home|main-page)|shield\/frogserver\/aocs\/updatable\/1|shield\/dsp\/profile\/index\/nodefaasv\d)\?
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: amap_taxi
+    match: ^https?:\/\/m\d-zb\.amap\.com\/ws\/(?:boss\/(?:car\/order\/content_info|order_web\/friendly_information)|promotion-web\/resource(?:\/home)?|sharedtrip\/taxi\/order_detail_car_tips)\?
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/amap.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: jd_ads
+    match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome|readCustomSurfaceList)
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/jd.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: taobao_splash
+    match: ^https?:\/\/(?:guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)|poplayer\.template\.alibaba\.com\/\w+\.json)
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/taobao.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: goofish_home
+    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: goofish_local
+    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: goofish_whale
+    match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.home\.whale\.modulet\/
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/goofish.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: pdd_home
+    match: ^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+    max_size: 2097152
+    body_required: true
+- http_response:
+    name: pdd_render
+    match: ^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render
+    script_url: https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+    max_size: 2097152
+    body_required: true
+mitm:
+  hostnames:
+    includes:
+    - m*.amap.com
+    - oss.amap.com
+    - sns.amap.com
+    - api.m.jd.com
+    - '*.jddebug.com'
+    - bdsp-x.jd.com
+    - storage.360buyimg.com
+    - img*.360buyimg.com
+    - storage.jd.com
+    - acs.m.taobao.com
+    - guide-acs.m.taobao.com
+    - poplayer.template.alibaba.com
+    - api.weibo.cn
+    - api.weibo.com
+    - mapi.weibo.com
+    - weibointl.api.weibo.cn
+    - wbapp.uve.weibo.com
+    - bootrealtime.uve.weibo.com
+    - h5.m.goofish.com
+    - dinamicx.alibabausercontent.com
+    - acs.m.goofish.com
+    - g-acs.m.goofish.com
+    - gw.m.goofish.com
+    - acs.m.taobao.com
+    - g-acs.m.taobao.com
+    - gw.m.taobao.com
+    - ossgw.alicdn.com
+    - api.pinduoduo.com
+    - api.yangkeduo.com
+    - home.mi.com
+map_locals:
+- match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m?api\.weibo\.c(n|om)\/\d\/push\/daily
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/ws\/(?:aos|valueadded)\/alimama\/splash_screen[a-z0-9_]*(?:\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/ws\/asa\/ads_attribution(?:\?|$)
+  status_code: 404
+- match: ^https?:\/\/(?:[a-z0-9-]+\.)+amap\.com\/v\d\/ai_rec\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-navigation\/card-service-(?:car-end|route-plan)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/search\/new_hotword\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/tips_adv\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/oss\.amap\.com\/ws\/banner\/lists\/\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-assets|main-page-location|ridewalk-end-fc)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/(?:mapapi\/hint_text\/offline_data|message\/notice\/list)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d\.amap\.com\/ws\/shield\/scene\/recommend\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/sns\.amap\.com\/ws\/msgbox\/pull_mp\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/m\d-zb\.amap\.com\/ws\/boss\/(?:order\/car\/king_toolbox_car_bubble|tips\/onscene_visual_optimization)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/\w{32}\.jddebug\.com\/diagnose\?
+  status_code: 404
+- match: ^https?:\/\/storage\.360buyimg\.com\/(?:app\.m\.jd\.com\/lottie|dynamicConfig\/binary|occupy-home\/|xview|appcartsoa\/client\/cart_egg_entry)
+  status_code: 404
+- match: ^https?:\/\/img\d+\.360buyimg\.com\/jddjadvertise\/
+  status_code: 404
+- match: ^https?:\/\/storage\.jd\.com\/(?:ti-pythontask\/JD\/jdt_|mpaas2-public\/product\/\d+\/)
+  status_code: 404
+- match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:searchBoxWord|xview2Config|stationPullService|getWidget|widget|hybrid|jdDiscoveryRedPoint|queryMaterialAdverts|apollo_style|jdaPreDownload|uniformRecommend7)
+  status_code: 200
+- match: ^https?:\/\/bdsp-x\.jd\.com\/adx\/
+  status_code: 200
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.weibo\.cn\/2\/ad\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/wbapp\.uve\.weibo\.com\/wbapplua\/wbpullad\.lua
+  status_code: 404
+- match: ^https?:\/\/api\.weibo\.cn\/2\/logservice\/service\?
+  status_code: 404
+- match: ^https?:\/\/h5\.m\.goofish\.com\/app\/idleFish-F2e\/idlefish-pop
+  status_code: 404
+- match: ^https?:\/\/dinamicx\.alibabausercontent\.com\/pub\/fish_home_top_kingkong_new\/
+  status_code: 404
+- match: ^https?:\/\/g\.alicdn\.com\/IdleFish-F2e\/idlefish-workers\/[0-9.]+\/smartLoader
+  status_code: 404
+- match: ^https?:\/\/h5\.m\.goofish\.com\/wow\/moyu\/moyu-project\/idle-xy-seller-home\/pages\/dress-pop
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.wireless\.home\.xianyu(?:\.my)?\.awesome\.get
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.live\.home\.ads\.material\.get
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.topic\.banner\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads(?:\/|\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.ad\.expose(?:\/|\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:acs|g-acs|gw)\.m\.(?:goofish|taobao)\.com(?::[0-9]+)?\/(?:gw|h5)\/mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads(?:\/|\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:acs|g-acs|gw)\.m\.(?:goofish|taobao)\.com(?::[0-9]+)?\/(?:gw|h5)\/mtop\.idle\.idleadv\.(?:app\.launch\.report|scene\.restore)(?:\/|\?|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/
+  status_code: 404
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.(?:discover|shade)\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/(?:aquarius\/hungary\/global\/app_popup|flow\/hungary\/window\/global)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/search_hotquery
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/brand-olay\/goods_detail\/bybt_guide
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/engels\/reviews\/require\/append
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/caterham\/v\d\/query\/(?:my_order_group|likes|personal|new_chat_group)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.yangkeduo\.com\/api\/ant\/entry\/navigate
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/api\.pinduoduo\.com\/api\/(?:barrow\/query|pdd_live_moore_main_lego)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: ^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
