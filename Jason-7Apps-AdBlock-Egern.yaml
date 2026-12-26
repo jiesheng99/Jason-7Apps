@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v9 测试版：拼多多改用 Hey-sayiwanna PDDPure v19 核心脚本与新版接口拦截，保留设置入口，去掉 IP 网段/裸 IP 拦截与整站 DIRECT；其余沿用 v8。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v9 正式版：拼多多采用 Hey-sayiwanna PDDPure v19 核心脚本与新版接口拦截，保留设置入口，去掉 IP 网段/裸 IP 拦截与整站 DIRECT；其余沿用 v8。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -417,7 +417,6 @@ mitm:
     - acs.m.goofish.com
     - g-acs.m.goofish.com
     - gw.m.goofish.com
-    - acs.m.taobao.com
     - g-acs.m.taobao.com
     - gw.m.taobao.com
     - ossgw.alicdn.com
