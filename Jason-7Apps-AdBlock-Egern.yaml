@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v13 正式版：拼多多完整 Hey PDDPure v19；微博/高德/闲鱼/京东吸取 Hey 新版核心净化与 HTTPDNS/QUIC/直连精华并适配 Jason（不装多余设置页）；米家/淘宝沿用 v8。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v14 正式版：拼多多完整 Hey PDDPure v19 并补齐裸 IP Titan 私有协议拦截；微博/高德/闲鱼/京东吸取 Hey 新版核心净化与 HTTPDNS/QUIC/直连精华并适配 Jason；米家/淘宝沿用 v8。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -643,6 +643,762 @@ rules:
 - domain_suffix:
     match: connect.qq.com
     policy: DIRECT
+- and:
+    match:
+    - ip_cidr:
+        match: 36.152.46.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 117.185.242.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 117.185.244.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 183.194.214.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 114.110.98.0/23
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 49.235.102.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.104.17/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.104.33/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.105.47/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.105.56/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.116.33/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.204.21/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 111.231.95.17/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 111.231.130.223/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 212.129.232.162/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 81.69.208.23/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 49.234.252.81/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 175.24.144.100/32
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 101.226.73.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 101.226.147.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 101.226.152.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 180.163.214.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 58.217.134.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 116.128.184.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 220.196.137.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 223.167.252.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
+- and:
+    match:
+    - ip_cidr:
+        match: 58.240.182.0/24
+        no_resolve: true
+    - dest_port:
+        match: 80,443
+    - not:
+        match:
+          protocol:
+            match: http
+    - not:
+        match:
+          protocol:
+            match: https
+    - not:
+        match:
+          domain_suffix:
+            match: com
+    - not:
+        match:
+          domain_suffix:
+            match: net
+    - not:
+        match:
+          domain_suffix:
+            match: cn
+    policy: REJECT
 scriptings:
 - http_response:
     name: AmapPure-Home
