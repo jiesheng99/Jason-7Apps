@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-26 v17 正式版：修复微博详情正则与开屏脚本被域名拒绝挡住的问题，去掉与 Hey 脚本冲突的旧 Map Local，补上京东请求头剥离，并清理重复 QUIC、.cn 直连和未使用的 MITM；米家/淘宝沿用稳定规则。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-27 v18 正式版：同步 Hey 高德脚本 v8（去「我的」页活动横幅）与闲鱼脚本 v10（去消息页底部「你感兴趣」推荐玩家并补齐接口匹配），沿用 v17 的微博/京东/高德/米家/淘宝稳定优化规则。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -308,7 +308,7 @@ scriptings:
 - http_response:
     name: AmapPure-Home
     match: ^https?://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$)
-    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js
     max_size: 2097152
     body_required: true
     timeout: 10
@@ -316,15 +316,15 @@ scriptings:
 - http_response:
     name: AmapPure-Core
     match: ^https?://m5(?:-zb)?\.amap\.com/ws/(?:promotion-web/resource(?:/home)?|boss/car/order/content_info|shield/dsp/profile/index/nodefaasv3|faas/amap-navigation/main-page-(?:aiqs|assets))(?:\?|$)
-    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js
     max_size: 1048576
     body_required: true
     timeout: 10
     update_interval: 86400
 - http_response:
     name: XianyuPure-Core
-    match: ^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)/
-    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js
+    match: ^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.playboy\.recommend|taobao\.idle\.publish\.button\.list)/
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js
     max_size: 2097152
     body_required: true
     timeout: 10
