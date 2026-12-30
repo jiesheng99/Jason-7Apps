@@ -1,5 +1,5 @@
 name: 去广告合集·7Apps (Egern版)
-description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-27 v18 正式版：同步 Hey 高德脚本 v8（去「我的」页活动横幅）与闲鱼脚本 v10（去消息页底部「你感兴趣」推荐玩家并补齐接口匹配），沿用 v17 的微博/京东/高德/米家/淘宝稳定优化规则。
+description: 微博/高德/米家/闲鱼/京东/淘宝/拼多多去广告，2026-12-31 v19 正式版：同步 Hey 京东脚本 v31（修复秒送页加载和种草页黑屏，调整「我的」页），其他 App 沿用 v18。
 author: Jason 定制整合，规则来源见文件内注释
 rules:
 - domain:
@@ -218,6 +218,9 @@ rules:
     match: jddebug.com
     policy: REJECT
 - domain_suffix:
+    match: jd.local
+    policy: REJECT
+- domain_suffix:
     match: ad.3.cn
     policy: REJECT
 - domain_suffix:
@@ -331,18 +334,27 @@ scriptings:
     update_interval: 86400
 - http_response:
     name: JDPure-Core
-    match: ^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)
-    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+    match: ^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
     max_size: 2097152
     body_required: true
     timeout: 8
     update_interval: 86400
 - http_response:
     name: JDPure-H5
-    match: ^https?://(?:pro|h5static)\.m\.jd\.com/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/
-    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+    match: ^https?://(?:pro|h5static)\.m\.jd\.com/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)/
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
     max_size: 2097152
     body_required: true
+    timeout: 8
+    update_interval: 86400
+- http_response:
+    name: JDPure-Card
+    match: ^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$
+    script_url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js
+    max_size: 524288
+    body_required: true
+    binary_body: true
     timeout: 8
     update_interval: 86400
 - http_response:
@@ -455,6 +467,11 @@ mitm:
     - m.weibo.cn
     - '*.uve.weibo.com'
 map_locals:
+- match: ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=personInfoAsync(?:&|$)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"code":0,"data":{},"message":"success"}'
 - match: ^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime
   status_code: 200
   headers:
@@ -526,7 +543,7 @@ map_locals:
   status_code: 404
 - match: ^https?:\/\/img\d+\.360buyimg\.com\/jddjadvertise\/
   status_code: 404
-- match: ^https?:\/\/storage\.jd\.com\/(?:ti-pythontask\/JD\/jdt_|mpaas2-public\/product\/\d+\/)
+- match: ^https?:\/\/storage\.jd\.com\/(?:ti-pythontask\/JD\/jdt_|mpaas2-public\/product\/\d+\/(?!jdmine_simpleAssetsTN_new\/taroNative-jdmine_simpleAssetsTN_new-20261119204953328\.zip$|[^?#]+\.zip\?hey=1$))
   status_code: 404
 - match: ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=searchBoxWord
   status_code: 200
